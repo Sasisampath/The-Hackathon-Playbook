@@ -19,9 +19,22 @@ Checked 20 December 2026.
 | Configuration static output at root, no build | Pass |
 | Common credential-pattern scan | Pass (not a full security audit) |
 
-## Browser tests pending
+## Live Vercel browser verification
 
-A Playwright Chromium browser test covering 375, 390, 430, 768, 1024 and 1440 pixels, real clipboard and download, scroll sticky behavior, console, images and persistence is provided in `tests/browser_test.py`. It could not be executed: the local Chromium launcher could not locate its browser binary, the connected browser timed out and the remote browser could not reach the local preview. No desktop/mobile screenshots, measured performance or actual Instagram in-app browser result are claimed.
+The GitHub-triggered Vercel deployment reported success. The production homepage loaded at https://the-hackathon-playbook.vercel.app/ in a desktop Chromium browser with a CSS viewport of 1363 × 936. The desktop screenshot was captured and delivered separately. These live checks passed:
+
+- The complete homepage, 12 resource cards, 21 checkboxes and both reused profile images loaded.
+- The navbar was sticky and the observed desktop page had no horizontal overflow.
+- The Copy Prompt button showed the confirmation and the browser clipboard exactly matched all 2,528 characters of the prompt.
+- Expand/collapse and manual copy worked, including exact manual text.
+- All six category filters returned the expected counts: 12, 2, 2, 3, 2, 3.
+- Checking two tasks showed 10%; the two checked tasks survived a reload; reset restored 0%.
+- The live prompt TXT URL opened and displayed the full prompt. An automated download-event wait timed out; a Content-Disposition attachment header is now configured for that path, but the browser download event has not been independently verified.
+- Observed console errors originated from the browser extension; no application errors were observed in the retrieved logs.
+
+## Remaining browser/device QA
+
+A Playwright Chromium test covers 375, 390, 430, 768, 1024 and 1440 pixels, real clipboard and download, sticky behavior, console, images and persistence. The local Chromium launcher could not locate its browser binary, the connected browser timed out, and the remote browser could not reach the local preview. Live desktop testing succeeded after deployment, but actual narrow-width/mobile screenshots, measured performance and Instagram's in-app browser testing are still pending.
 
 To run on a computer with Playwright, Pillow and Chromium installed:
 
@@ -44,4 +57,4 @@ Screen-reader labels, focus-visible outlines, semantic landmarks, readable font 
 
 ## Deployment
 
-A root index.html, no-build vercel.json, relative assets and .nojekyll are provided. Local HTTP success does not certify the live Vercel project. Import the GitHub repository as an Other/static site and open the deployed root URL.
+A root index.html, no-build vercel.json, relative assets and .nojekyll are provided. The initial GitHub-triggered Vercel deployment succeeded and the production homepage loaded. Root output and explicit static configuration avoid the missing-homepage error.

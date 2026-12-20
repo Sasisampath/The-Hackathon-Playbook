@@ -16,7 +16,7 @@ Visit http://localhost:8000/. No npm install, API keys, backend, account or buil
 
 Import `Sasisampath/The-Hackathon-Playbook` in Vercel, use the default repository root and the **Other** framework preset. The included `vercel.json` sets empty build/install commands and root output (`.`); the homepage is `index.html`. Deploy the `main` branch. For GitHub Pages, select main / root; included `.nojekyll` prevents Jekyll processing.
 
-This is a deployable static site, not a Vercel deployment configured on your behalf. Configure an actual production domain in Vercel; the social preview image points to this public repository's cover asset. Once a production URL exists, optionally set canonical and Open Graph URL metadata in the template.
+**Live site:** https://the-hackathon-playbook.vercel.app/ — the GitHub-triggered Vercel deployment was verified in a browser. The canonical and Open Graph URL use this production domain; update them in the template if the domain changes. The social preview image points to this public repository’s cover asset.
 
 ## Edit content
 
@@ -34,6 +34,6 @@ Filter and checklist logic is browser-side; no telemetry. Browser storage is bes
 - [Repository verification](docs/VERIFICATION.md)
 - [Testing report](docs/QA.md)
 - [Open Graph cover](assets/cover.png)
-- [Browser QA script](tests/browser_test.py) (requires Chromium; visual QA was blocked in the current environment).
+- [Browser QA script](tests/browser_test.py) (requires Chromium; multi-viewport local QA was blocked; live desktop verification is recorded in QA).
 
 Always review reuse conditions and hackathon rules separately. The resource list and proposed 85/15 framework are independently curated, not attributed to the winner or event organisers.
